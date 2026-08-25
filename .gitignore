@@ -1,0 +1,4 @@
+streamd
+bin/
+*.log
+work/
