@@ -35,7 +35,6 @@ type Ctx struct {
 	EmitRaw  func([]byte)
 
 	Fatal func(format string, args ...any)
-}
 
 	Checkpoint func(c uint64)
 }
@@ -308,6 +307,9 @@ func Fatal(format string, args ...any) {
 	log.Printf("FATAL "+format, args...)
 	os.Exit(3)
 }
+
+// Fatalf is the variadic form of Fatal for use by operators.
+func Fatalf(format string, args ...any) { Fatal(format, args...) }
 
 func (o *operator) Fatalf(format string, args ...any) {
 	Fatal(format, args...)
